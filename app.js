@@ -95,14 +95,20 @@ const baseline = {
 const options = {
   a: baseline,
   b: {title:['下一步，', '從清華教科出發'],description:'從師資培育到學習科技，依學士班、碩博士班或在職專班查找招生資訊。',actions:[['查看招生資訊','#admissions'],['探索課程圖譜','#map']]},
-  c: {title:['從 AI、STEAM 到課程設計'],description:'依學制查看 AI 輔助學習、跨領域實作與教學設計的學習路徑。',actions:[['開始探索','#map'],['查看招生資訊','#admissions']]}
+  c: {title:['從 AI、STEAM 到課程設計'],description:'依學制查看 AI 輔助學習、跨領域實作與教學設計的學習路徑。',actions:[['開始探索','#map'],['查看招生資訊','#admissions']]},
+  d: {
+    title: ['從教學現場出發'],
+    description: '看見清華教科系如何將師資培育、學習科技與跨領域研究帶進課堂。',
+    actions: [['探索各學制','#admissions'],['查看課程圖譜','#map']]
+  }
 };
 const compare = document.querySelectorAll('[data-home-style]');
 const mainSections = Object.fromEntries([...document.querySelector('main').children].map(el => [el.id || (el.classList.contains('hero') ? 'hero' : 'audience'), el]));
 const sectionOrder = {
   a: ['hero','audience','news','map','admissions'],
   b: ['hero','audience','admissions','news','map'],
-  c: ['hero','map','audience','admissions','news']
+  c: ['hero','map','audience','admissions','news'],
+  d: ['hero','admissions','audience','news','map']
 };
 function selectHome(key, writeUrl = false) {
   if (!Object.hasOwn(options, key)) key = 'a';

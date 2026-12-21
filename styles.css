@@ -83,3 +83,43 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline-color:var(--nt
 }
 .hero-entries h2 { font-size: 1.35rem; }
 .foot .asset-credit { color:#f0e5f9; text-decoration:underline; }
+
+
+/* D：影像首屏、暖灰白學程卡及深紅重點。 */
+body[data-style=d] {
+  --ink:#252321;
+  --purple:#8c1515;
+  --plum:#282422;
+  --muted:#5a514d;
+  --line:#e1ddd7;
+  --wash:#f2f1ed;
+  --paper:#fff;
+  --highlight:#fff;
+}
+[data-style=d] .hero {position:relative; isolation:isolate; background:#211a1a;}
+[data-style=d] .hero .wrap {
+  display:flex; position:relative; align-items:center; min-height:clamp(365px,40vw,560px);
+  padding-block:64px;
+}
+[data-style=d] .hero .wrap > div:first-child {position:relative; z-index:1; width:min(100%,36rem);}
+[data-style=d] .hero-photo {
+  position:absolute; inset:0; left:50%; width:100vw; margin:0; transform:translateX(-50%);
+  overflow:hidden;
+}
+[data-style=d] .hero-photo img {width:100%; height:100%; object-fit:cover; object-position:38% center; border-radius:0;}
+[data-style=d] .hero-photo::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(18,13,13,.90) 0%,rgba(18,13,13,.78) 46%,rgba(18,13,13,.24) 100%);
+}
+[data-style=d] .hero-photo figcaption {
+  position:absolute; z-index:1; bottom:0; right:0; max-width:100%; padding:6px 14px;
+  background:#211a1a; color:#fff;
+}
+[data-style=d] .hero .button:first-child {background:#8c1515; color:#fff;}
+[data-style=d] #map {background:#fff; border-block:1px solid var(--line);}
+[data-style=d] .admissions a {background:#F2F1ED; border-top:3px solid #8c1515;}
+[data-style=d] .admissions h3 {color:#8c1515;}
+@media(max-width:640px) {
+  [data-style=d] .hero .wrap {padding-block:42px 68px;}
+  [data-style=d] .hero-photo::after {background:rgba(18,13,13,.78);}
+}
